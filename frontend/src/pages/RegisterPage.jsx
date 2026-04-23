@@ -44,9 +44,8 @@ const RegisterPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden bg-slate-950">
+    <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden bg-slate-950 font-montserrat">
       <Grainient />
-
       <div className="auth-card relative z-10">
         {/* Logo / Title */}
         <div className="text-center mb-8">

@@ -8,8 +8,11 @@ import {
 } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import Spinner from '../components/Spinner';
+import Iridescence from '../components/Iridescence';
+import GlareHover from '../components/GlareHover';
 
 const CATEGORIES = ['', 'Academic', 'Hostel', 'Transport', 'Other'];
+const BACKGROUND_COLOR = [0.5, 0.6, 0.8];
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
@@ -21,6 +24,19 @@ const AdminDashboard = () => {
   const [students, setStudents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [isLightMode, setIsLightMode] = useState(() => {
+    return localStorage.getItem('theme') === 'light';
+  });
+
+  useEffect(() => {
+    if (isLightMode) {
+      document.body.classList.add('light-mode');
+      localStorage.setItem('theme', 'light');
+    } else {
+      document.body.classList.remove('light-mode');
+      localStorage.setItem('theme', 'dark');
+    }
+  }, [isLightMode]);
 
   // Filters
   const [filterTitle, setFilterTitle] = useState('');
@@ -110,7 +126,16 @@ const AdminDashboard = () => {
     });
 
   return (
-    <div className="min-h-screen bg-slate-950">
+    <div className="relative min-h-screen bg-slate-950 overflow-x-hidden">
+      <div className={`fixed inset-0 z-0 pointer-events-none transition-opacity duration-500 ${isLightMode ? 'opacity-50' : 'opacity-40'}`}>
+        <Iridescence
+          color={BACKGROUND_COLOR}
+          mouseReact={false}
+          amplitude={0.1}
+          speed={0.4}
+        />
+      </div>
+      <div className="relative z-10 flex flex-col min-h-screen">
       {/* ── Top Nav ── */}
       <nav className="sticky top-0 z-30 border-b border-slate-800 bg-slate-950/80 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -135,9 +160,21 @@ const AdminDashboard = () => {
               <button
                 id="admin-logout-btn"
                 onClick={handleLogout}
-                className="btn-secondary text-xs py-1.5 px-3 flex items-center gap-1.5"
+                className="btn-secondary text-xs py-1.5 px-3 flex items-center gap-1.5 group"
               >
-                <span>⬡</span> Logout
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-rose-500 group-hover:text-rose-600 transition-colors">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                  <polyline points="16 17 21 12 16 7"></polyline>
+                  <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                Logout
+              </button>
+              <button
+                onClick={() => setIsLightMode(!isLightMode)}
+                className="btn-secondary text-sm p-1.5 flex items-center justify-center w-8 h-8 rounded-lg transition-transform hover:scale-105"
+                title={isLightMode ? "Switch to Dark Mode" : "Switch to Light Mode"}
+              >
+                {isLightMode ? '🌙' : '☀️'}
               </button>
             </div>
           </div>
@@ -153,15 +190,25 @@ const AdminDashboard = () => {
             { label: 'Resolved', value: stats?.resolved ?? '—', color: 'from-emerald-500 to-teal-600', icon: '✅' },
             { label: 'Students', value: stats?.studentCount ?? '—', color: 'from-purple-500 to-pink-600', icon: '👤' },
           ].map(({ label, value, color, icon }) => (
-            <div key={label} className="glass-card p-4 flex items-center gap-3 animate-fade-in">
-              <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${color} flex items-center justify-center text-lg shadow-lg flex-shrink-0`}>
-                {icon}
+            <GlareHover
+              key={label}
+              className="glass-card p-4 animate-fade-in"
+              glareColor="#ffffff"
+              glareOpacity={0.2}
+              glareAngle={-30}
+              glareSize={300}
+              transitionDuration={800}
+            >
+              <div className="flex items-center gap-3 w-full">
+                <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${color} flex items-center justify-center text-lg shadow-lg flex-shrink-0`}>
+                  {icon}
+                </div>
+                <div>
+                  <p className="text-2xl font-bold text-slate-100">{value}</p>
+                  <p className="text-xs text-slate-400">{label}</p>
+                </div>
               </div>
-              <div>
-                <p className="text-2xl font-bold text-slate-100">{value}</p>
-                <p className="text-xs text-slate-400">{label}</p>
-              </div>
-            </div>
+            </GlareHover>
           ))}
         </div>
 
@@ -358,6 +405,7 @@ const AdminDashboard = () => {
             )}
           </div>
         )}
+      </div>
       </div>
     </div>
   );

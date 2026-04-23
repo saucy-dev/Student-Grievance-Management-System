@@ -5,6 +5,10 @@ import { useAuth } from '../context/AuthContext';
 import GrievanceForm from '../components/GrievanceForm';
 import GrievanceCard from '../components/GrievanceCard';
 import Spinner from '../components/Spinner';
+import Iridescence from '../components/Iridescence';
+import GlareHover from '../components/GlareHover';
+
+const BACKGROUND_COLOR = [0.5, 0.6, 0.8];
 
 const DashboardPage = () => {
   const navigate = useNavigate();
@@ -84,7 +88,16 @@ const DashboardPage = () => {
   const resolvedCount = grievances.filter((g) => g.status === 'Resolved').length;
 
   return (
-    <div className="min-h-screen bg-slate-950">
+    <div className="relative min-h-screen bg-slate-950 overflow-x-hidden">
+      <div className={`fixed inset-0 z-0 pointer-events-none transition-opacity duration-500 ${isLightMode ? 'opacity-50' : 'opacity-40'}`}>
+        <Iridescence
+          color={BACKGROUND_COLOR}
+          mouseReact={false}
+          amplitude={0.1}
+          speed={0.4}
+        />
+      </div>
+      <div className="relative z-10 flex flex-col min-h-screen">
       {/* ── Top Navigation Bar ── */}
       <nav className="sticky top-0 z-30 border-b border-slate-800 bg-slate-950/80 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -135,21 +148,31 @@ const DashboardPage = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* ── Stats Row ── */}
-        <div className="grid grid-cols-3 gap-4 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
           {[
             { label: 'Total', value: totalCount, color: 'from-indigo-500 to-blue-600', icon: '📋' },
             { label: 'Pending', value: pendingCount, color: 'from-amber-500 to-orange-600', icon: '⏳' },
             { label: 'Resolved', value: resolvedCount, color: 'from-emerald-500 to-teal-600', icon: '✅' },
           ].map(({ label, value, color, icon }) => (
-            <div key={label} className="glass-card p-4 flex items-center gap-4 animate-fade-in">
-              <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${color} flex items-center justify-center text-lg shadow-lg flex-shrink-0`}>
-                {icon}
+            <GlareHover
+              key={label}
+              className="glass-card p-4 animate-fade-in"
+              glareColor="#ffffff"
+              glareOpacity={0.2}
+              glareAngle={-30}
+              glareSize={300}
+              transitionDuration={800}
+            >
+              <div className="flex items-center gap-4 w-full">
+                <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${color} flex items-center justify-center text-lg shadow-lg flex-shrink-0`}>
+                  {icon}
+                </div>
+                <div>
+                  <p className="text-3xl font-bold text-slate-100">{value}</p>
+                  <p className="text-sm text-slate-400">{label}</p>
+                </div>
               </div>
-              <div>
-                <p className="text-3xl font-bold text-slate-100">{value}</p>
-                <p className="text-sm text-slate-400">{label}</p>
-              </div>
-            </div>
+            </GlareHover>
           ))}
         </div>
 
@@ -233,6 +256,7 @@ const DashboardPage = () => {
             )}
           </div>
         </div>
+      </div>
       </div>
     </div>
   );
