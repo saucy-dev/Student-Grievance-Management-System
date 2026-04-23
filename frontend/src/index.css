@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-950 text-slate-100 font-sans antialiased;
+    min-height: 100vh;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  /* ── Input Fields ── */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl bg-slate-800/60 border border-slate-700
+           text-slate-100 placeholder-slate-500
+           focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent
+           transition-all duration-200 text-sm;
+  }
+
+  /* ── Auth Input Field ── */
+  .auth-input {
+    @apply w-full px-4 py-3 rounded-xl bg-white/70 border border-indigo-200
+           text-indigo-950 placeholder-indigo-400
+           focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white
+           transition-all duration-200 text-sm font-medium;
+  }
+
+  /* ── Primary Button ── */
+  .btn-primary {
+    @apply w-full py-2.5 px-6 rounded-lg font-medium text-sm text-white
+           bg-indigo-600 hover:bg-indigo-700
+           active:scale-[0.98] transition-all duration-200
+           disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  /* ── Danger Button ── */
+  .btn-danger {
+    @apply py-1.5 px-4 rounded-lg font-medium text-xs
+           bg-red-500/20 text-red-400 border border-red-500/30
+           hover:bg-red-500/30 hover:text-red-300
+           active:scale-[0.97] transition-all duration-150;
+  }
+
+  /* ── Success Button ── */
+  .btn-success {
+    @apply py-1.5 px-4 rounded-lg font-medium text-xs
+           bg-emerald-500/20 text-emerald-400 border border-emerald-500/30
+           hover:bg-emerald-500/30 hover:text-emerald-300
+           active:scale-[0.97] transition-all duration-150;
+  }
+
+  /* ── Secondary Button ── */
+  .btn-secondary {
+    @apply py-2 px-5 rounded-lg font-medium text-sm
+           bg-slate-800 text-slate-300 border border-slate-700
+           hover:bg-slate-700 hover:text-slate-100
+           active:scale-[0.98] transition-all duration-150;
+  }
+
+  /* ── Glass Card ── */
+  .glass-card {
+    @apply bg-slate-900 border border-slate-800
+           rounded-xl shadow-md;
+  }
+
+  /* ── Auth Card ── */
+  .auth-card {
+    @apply w-full max-w-md p-8 animate-slide-up rounded-3xl shadow-2xl
+           bg-white/60 backdrop-blur-2xl border border-white/60 text-indigo-950;
+  }
+
+  /* ── Alert States ── */
+  .alert-error {
+    @apply flex items-center gap-2 px-4 py-3 rounded-xl
+           bg-red-500/10 border border-red-500/30 text-red-400 text-sm animate-fade-in;
+  }
+
+  .alert-success {
+    @apply flex items-center gap-2 px-4 py-3 rounded-xl
+           bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm animate-fade-in;
+  }
+
+  /* ── Badge ── */
+  .badge-pending {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium
+           bg-amber-500/15 text-amber-400 border border-amber-500/25;
+  }
+
+  .badge-resolved {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium
+           bg-emerald-500/15 text-emerald-400 border border-emerald-500/25;
+  }
+
+  /* ── Category Badge ── */
+  .badge-category {
+    @apply inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium
+           bg-indigo-500/15 text-indigo-400 border border-indigo-500/25;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* ── Light Mode Overrides ── */
+body.light-mode {
+  @apply bg-slate-50 text-slate-900;
+}
+.light-mode .bg-slate-950 { @apply bg-slate-50 !important; }
+.light-mode .bg-slate-950\/80 { @apply bg-white/80 !important; }
+.light-mode .glass-card { @apply bg-white border-slate-200 shadow-sm !important; }
+.light-mode .text-slate-100 { @apply text-slate-900 !important; }
+.light-mode .text-slate-200 { @apply text-slate-800 !important; }
+.light-mode .text-slate-300 { @apply text-slate-700 !important; }
+.light-mode .text-slate-400 { @apply text-slate-600 !important; }
+.light-mode .border-slate-800 { @apply border-slate-200 !important; }
+.light-mode .border-slate-700\/50 { @apply border-slate-200 !important; }
+.light-mode .input-field { @apply bg-slate-50 border-slate-300 text-slate-900 placeholder-slate-400 !important; }
+.light-mode .btn-secondary { @apply bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200 hover:text-slate-900 !important; }
